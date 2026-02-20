@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background-color: #fff5f7;
+            background-image: radial-gradient(#ffc0cb 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            margin: 0;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 50px 0;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 30px;
+            border: 1px solid #b4b4b4;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        /* 1. 소개글 섹션 */
+        .hero {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7); /* 글자가 잘 보이게 사진을 살짝 어둡게 */
+            z-index: 1;
+        }
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 { font-size: 36px; letter-spacing: -1px; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { opacity: 0.9; margin-top: 10px; font-size: 16px; }
+
+        section { padding: 40px; border-bottom: 1px solid #f5f5f5; }
+        section h2 { font-size: 20px; border-left: 4px solid #ffc0cb; padding-left: 15px; margin-bottom: 30px; }
+
+        /* 2. 멤버 소개 (사진 적용) */
+        .member-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+        .member-card { text-align: center; width: 140px; transition: transform 0.3s ease; }
+        .member-card:hover { transform: translateY(-10px); }
+        .member-card img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 3px solid #fff; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+        }
+        .member-card .name { font-weight: bold; font-size: 15px; margin-top: 12px; display: block; }
+        .member-card .role { font-size: 12px; color: #aaa; margin-top: 4px; display: block; }
+
+        /* 3 & 4. 하단 레이아웃 */
+        .bottom-row { display: grid; grid-template-columns: 1fr 1fr; }
+        .qr-area { 
+            text-align: center; 
+            background: #fff9fa; 
+            border-radius: 20px; 
+            padding: 30px; 
+            border: 1px dashed #ffc0cb;
+        }
+        .qr-img { width: 130px; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+
+        .bday-list { list-style: none; padding: 0; margin: 0; }
+        .bday-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            padding: 12px 0; 
+            border-bottom: 1px solid #f9f9f9; 
+        }
+        .bday-item span { font-size: 13px; color: #ff5f56; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <header class="hero">
+        <img src="page_image2.jpg" class="hero-img" alt="배경">
+        <div class="hero-text">
+            <h1>CVI Innovation Home</h1>
+            <p>우리의 혁신이 시작되는 시크릿 라운지 🚀</p>
+        </div>
+    </header>
+
+    <section>
+        <h2>Team Members</h2>
+        <div class="member-grid">
+            <div class="member-card">
+                <img src="page_image2.jpg" alt="멤버1">
+                <span class="name">김혁신</span>
+                <span class="role">Team Leader</span>
+            </div>
+            <div class="member-card">
+                <img src="https://via.placeholder.com/100" alt="멤버2">
+                <span class="name">이창의</span>
+                <span class="role">Process Design</span>
+            </div>
+            <div class="member-card">
+                <img src="https://via.placeholder.com/100" alt="멤버3">
+                <span class="name">박성장</span>
+                <span class="role">Data Analysis</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-row">
+        <section style="border-right: 1px solid #f5f5f5;">
+            <h2>VOE Center</h2>
+            <div class="qr-area">
+                <img src="page_image2.jpg" class="qr-img" alt="QR코드">
+                <p style="font-size: 13px; color: #888; margin: 0;">스캔하여 의견을 남겨주세요!</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Upcoming Birthdays 🎂</h2>
+            <ul class="bday-list">
+                <li class="bday-item"><span>FEB 24</span> <strong>김혁신</strong> 님</li>
+                <li class="bday-item"><span>MAR 12</span> <strong>이창의</strong> 님</li>
+                <li class="bday-item"><span>APR 05</span> <strong>박성장</strong> 님</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+</body>
+</html>

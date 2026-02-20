@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            /* 핑크 땡땡이 배경 */
+            background-color: #fff5f7;
+            background-image: radial-gradient(#ffc0cb 2px, transparent 2px);
+            background-size: 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+        }
+
+        /* 1. 전체 바구니 (여백을 없애서 상단바가 꽉 차게!) */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            /* 레퍼런스처럼 얇은 검은색 테두리 추가 */
+            border: 1px solid #b4b4b4; 
+            /* 위쪽 모서리 둥글게 깎인 거 밖으로 삐져나가지 않게 막아줌 */
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* 2. 대망의 노란색 상단 바! */
+        .top-bar {
+            background: rgb(248, 252, 228); /* 네가 원하던 그 연노랑색! */
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            /* 상단바 아래쪽에 얇은 가로선 */
+            border-bottom: 1px solid #333;
+        }
+
+        /* 빨노초 버튼 3형제 */
+        .dots {
+            display: flex;
+            gap: 5px;
+            width: 80px; /* 주소창이 가운데 오도록 공간 확보 */
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            /* 버튼 테두리 살짝 진하게 */
+            border: 1px solid rgba(0,0,0,0.2); 
+        }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        /* 하얀색 주소창 */
+        .address-bar {
+            flex-grow: 1; /* 남은 공간 꽉 채우기 */
+            background: white;
+            border: 1px solid #333;
+            border-radius: 20px;
+            height: 30px;
+            display: flex;
+            justify-content: space-between; /* 아이콘과 글자 사이 간격 벌리기 */
+            align-items: center;
+            padding: 0 15px;
+            font-size: 13px;
+            color: #333;
+            margin: 0 15px; /* 양옆 여백 */
+        }
+
+        /* 3. 하얀색 본문 영역 (이미지랑 아이콘 들어가는 곳) */
+        .content {
+            background: white;
+            padding: 20px; /* 여기서 안쪽 여백을 줘서 사진이 숨을 쉬게 함 */
+            text-align: center;
+        }
+
+        .main-img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 10px; /* 사진 모서리도 살짝 둥글게 */
+        }
+
+        /* 🔒 비밀번호 입력창 디자인 */
+        /* 🔒 비밀번호 입력창 기본 디자인 */
+        /* 📦 1. 입력창이랑 열쇠를 가로로 나란히! */
+        .pw-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px; 
+            position: relative; /* ⭐️ 열쇠의 새로운 기준점이 될 거야! */
+        }
+
+        /* 🔒 2. 비밀번호 입력창 (아까랑 거의 똑같음) */
+        /* 🔒 요즘 힙스터 스타일: 쿨한 밑줄! */
+        .pw-input {
+            width: 150px; 
+            height: 35px;
+            background: #ffffff; /* ⭐️ 텁텁한 회색 빼고 완전 깨끗한 흰색! */
+            border: 1px solid #eee; /* 아주 연한 테두리 */
+            border-radius: 20px;
+            padding: 0 15px;
+            font-size: 13px;
+            color: #333;
+            text-align: center;
+            letter-spacing: 0px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); /* ⭐️ 아주 은은한 그림자 추가 */
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .pw-input::placeholder {
+            font-size: 12px;
+            color: #ccc;
+            letter-spacing: 2px;
+        }
+
+        /* 🖱️ 클릭(포커스) 했을 때 핑크빛 빔! */
+        .pw-input:focus {
+            border: 1px solid #ffc0cb; /* 핑크 땡땡이 배경이랑 깔맞춤! */
+            box-shadow: 0 0 10px rgba(255, 192, 203, 0.5); /* 주변으로 핑크빛이 스르륵 퍼짐 */
+        }
+
+        /* 🔑 3. 열쇠 아이콘 래퍼 (말풍선의 기준점) */
+        /* 수정 전 코드 지우고 이걸로 덮어씌워! */
+        .hint-wrapper {
+            position: absolute; /* ⭐️ 공중부양 마법! 이제 입력창 혼자 정가운데를 차지함 */
+            left: 50%; /* 화면의 정중앙에서 출발! */
+            top: 48%; /* ⭐️ 추가 1: 위에서 50% 지점으로 끌어내리기! */
+            /* ⭐️ 추가 2: 기존 translateX를 translate로 바꾸고 Y축으로 -50% 올려주기! */
+            transform: translate(96px, -55%);
+            cursor: pointer;
+            outline: none; 
+        }
+
+        .hint-icon {
+            font-size: 22px; /* 열쇠 크기 */
+        }
+
+        /* 💬 4. 작은 말풍선 디자인 */
+        .hint-bubble {
+            visibility: hidden; /* 평소엔 투명 망토 입고 숨어있기 */
+            opacity: 0;
+            position: absolute;
+            bottom: 100%; /* 열쇠 위로 붕 띄우기 */
+            left: 50%;
+            transform: translateX(-50%); /* 정확히 가운데 정렬 */
+            background: #333; /* 말풍선 배경색 (진한 회색) */
+            color: white; /* 말풍선 글자색 */
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            white-space: nowrap; /* 글자가 밑으로 안 꺾이게 쫙 펴주기 */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease; /* 스무스하게 나타나는 마법 */
+        }
+
+        /* ▽ 5. 말풍선 밑에 뾰족한 꼬리 만들기 */
+        .hint-bubble::after {
+            content: '';
+            position: absolute;
+            top: 100%; /* 말풍선 바닥에 붙이기 */
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            /* 투명한 테두리를 깎아서 역삼각형 모양을 그리는 꼼수야! ㅡ.ㅡv */
+            border-color: #333 transparent transparent transparent; 
+        }
+
+        /* ✨ 6. 대망의 클릭 마법! (열쇠를 누르거나 마우스를 올리면?) */
+        .hint-wrapper:focus .hint-bubble,
+        .hint-wrapper:hover .hint-bubble {
+            visibility: visible; /* 투명 망토 벗기 */
+            opacity: 1;
+            bottom: 110%; /* 위에서 아래로 살짝 내려오면서 짠! */
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 10px;
+            color: rgba(173, 105, 105, 0.5);
+            letter-spacing: 4px;
+            text-align: right;    /* 1. 글자를 오른쪽으로 밀기 */
+            padding-right: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="top-bar">
+            <div class="dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            
+            <div class="address-bar">
+                <span>💻</span> <span>2026cvi_businessmgt.com</span> <span>↻</span> </div>
+            
+            <div style="width: 80px;"></div> 
+        </div>
+
+        <div class="content">
+            <img src="page_image2.jpg" class="main-img" alt="메인사진">
+            
+            <div class="pw-container">
+    
+                <input type="password" class="pw-input" placeholder="password">
+                
+                <div class="hint-wrapper" tabindex="0">
+                    <span class="hint-icon">💗</span>
+                    <div class="hint-bubble">힌트: 2026 목표 nSVC Cost</div>
+                </div>
+            </div>
+            <div class="footer-text">
+                cvi process innovation team
+            </div>
+        </div>
+
+    </div>
+
+
+
+<script>
+    // 1. 입력창(input)을 변수로 가져오기
+    const pwInput = document.querySelector('.pw-input');
+
+    // 2. 키보드 버튼을 눌렀을 때 실행할 함수
+    pwInput.addEventListener('keypress', function(e) {
+        // 누른 키가 'Enter'인지 확인!
+        if (e.key === 'Enter') {
+            const password = pwInput.value;
+
+            // 3. 비밀번호 검사 (7000 인지 확인)
+            if (password === '7000') {
+                alert('💗 정답입니다! 다음 페이지로 이동합니다.');
+                // 여기에 이동하고 싶은 주소를 적어줘! (예: 구글이나 다른 파일 이름)
+                window.location.href = 'next_page.html'; 
+            } else {
+                alert('❌ 비밀번호가 틀렸어요! 다시 입력해주세요.');
+                pwInput.value = ''; // 입력창 비우기
+            }
+        }
+    });
+</script>
+
+
+
+</body>
+</html>
